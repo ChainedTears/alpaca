@@ -1,0 +1,16 @@
+# systemd user unit: copy to ~/.config/systemd/user/alpaca.service, edit the paths and ALPACA_* values,
+# then: systemctl --user daemon-reload && systemctl --user enable --now alpaca
+[Unit]
+Description=alpaca: Ollama API in front of an OpenAI-compatible server
+After=network-online.target
+
+[Service]
+Environment=ALPACA_UPSTREAM=http://127.0.0.1:8080
+#Environment=ALPACA_MODELS=my-model,my-model:big
+#Environment=ALPACA_VISION=1
+ExecStart=%h/alpaca/.venv/bin/python %h/alpaca/alpaca.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
