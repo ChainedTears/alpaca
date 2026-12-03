@@ -2,11 +2,11 @@
 
 alpaca makes any OpenAI-compatible model server look like Ollama. People mistake alpacas for llamas all the time, and that is more or less the whole idea: apps that only know how to talk to Ollama can't tell the difference.
 
-## Why I made this
+## Why it exists
 
-A lot of tools support Ollama and nothing else. Open WebUI, editor plugins, and plenty of small scripts all expect Ollama's API on port 11434. Meanwhile, the fastest way to run a large model on my own hardware was a different server that only spoke the OpenAI API. I didn't want to give up the speed, and I didn't want to reconfigure every app that already worked, so I wrote a small translator that sits on Ollama's port and forwards everything to the real server.
+A lot of tools support Ollama and nothing else. Open WebUI, editor plugins, and plenty of small scripts all expect Ollama's API on port 11434. Meanwhile, the fastest way to run a large model on a home GPU server was a different server that only spoke the OpenAI API. Giving up that speed wasn't worth it, and neither was reconfiguring every app that already worked, so alpaca became a small translator that sits on Ollama's port and forwards everything to the real server.
 
-It has been the front door to my home GPU server since November. In that time I swapped out the server behind it for a completely different one, and none of the apps using it noticed.
+It has been the front door to that GPU server since November. In that time the server behind it was swapped for a completely different one, and none of the apps using it noticed.
 
 ## What it does
 
@@ -54,7 +54,7 @@ Everything is set with environment variables. Only `ALPACA_UPSTREAM` really matt
 
 - There is no authentication, the same as Ollama itself. Keep it on a network you trust, or put it behind a reverse proxy that handles logins.
 - It serves one upstream at a time. Every advertised name goes to the same model.
-- I have used it with two different OpenAI-compatible servers, with Open WebUI, Hermes Agent and Claude Code as clients. Other servers should work as long as they implement `/v1/chat/completions` with streaming.
+- It has been used with two different OpenAI-compatible servers, with Open WebUI, Hermes Agent and Claude Code as clients. Other servers should work as long as they implement `/v1/chat/completions` with streaming.
 
 ## License
 
